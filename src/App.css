@@ -273,3 +273,66 @@ footer p {
     background-color: #dc2626;
     color: white;
 }
+
+/* ============================= */
+/* React Router - Navigation     */
+/* ============================= */
+
+header nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Navigation Links */
+
+header nav a {
+    display: inline-block;
+    color: #ffffff;
+    background-color: #1e293b;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+header nav a:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Click Effect */
+
+header nav a:active {
+    transform: scale(0.96);
+}
+
+/* Keyboard Focus */
+
+header nav a:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+}
+
+/* Responsive Navigation */
+
+@media (max-width: 600px) {
+    header nav {
+        gap: 10px;
+    }
+
+    header nav a {
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+}

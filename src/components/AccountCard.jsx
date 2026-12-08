@@ -1,6 +1,9 @@
+import { BankContext } from "../context/BankContext";
+import { useContext } from "react";
 import "./style.css";
 
-function AccountCard({ account, onDeleteAccount }) {
+function AccountCard({ account }) {
+   const { deleteAccount } = useContext(BankContext);
   return (
     <div className="card">
       <div key={account.id}>
@@ -11,7 +14,7 @@ function AccountCard({ account, onDeleteAccount }) {
         <p>{account.accountType}</p>
         <button
           className="delete-account-btn"
-          onClick={() => onDeleteAccount(account.id)}
+          onClick={() => deleteAccount(account.id)}
         >
           Delete Account
         </button>

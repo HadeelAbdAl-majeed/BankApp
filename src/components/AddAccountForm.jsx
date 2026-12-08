@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { BankContext } from "../context/BankContext";
+import { useContext } from "react";
 import "../App.css";
 
-function AddAccountForm({onAddAccount}) {
+function AddAccountForm() {
+  const { addAccount } = useContext(BankContext);
   const [formData, setFormData] = useState({
     customerName: "",
     accountNumber: "",
@@ -17,7 +20,7 @@ function AddAccountForm({onAddAccount}) {
 
   function handleSubmit(event) {
     event.preventDefault();
-    onAddAccount(formData);
+    addAccount(formData);
     setFormData({
         customerName: "",
         accountNumber: "",

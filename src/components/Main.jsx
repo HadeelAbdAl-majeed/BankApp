@@ -1,13 +1,13 @@
 import AccountCard from "./AccountCard";
 import AddAccountForm from "./AddAccountForm";
+import { BankContext } from "../context/BankContext";
+import { useContext } from "react";
 import "../App.css";
 
-function Main({
-  accounts,
-  numberOfAccounts,
-  onAddAccount,
-  onDeleteAccount,
-}) {
+function Main() {
+  const { accounts, numberOfAccounts } =
+    useContext(BankContext);
+
   return (
     <main>
       <div className="accounts-counter">
@@ -15,7 +15,7 @@ function Main({
         <p className="counter-value">{numberOfAccounts}</p>
       </div>
 
-      <AddAccountForm onAddAccount={onAddAccount} />
+      {/* <AddAccountForm /> */}
 
       <h2>Bank Accounts</h2>
 
@@ -24,7 +24,6 @@ function Main({
           <AccountCard
             key={account.id}
             account={account}
-            onDeleteAccount={onDeleteAccount}
           />
         );
       })}
