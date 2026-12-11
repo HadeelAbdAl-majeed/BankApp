@@ -1,12 +1,10 @@
 import AccountCard from "./AccountCard";
-import AddAccountForm from "./AddAccountForm";
 import { BankContext } from "../context/BankContext";
 import { useContext } from "react";
 import "../App.css";
 
 function Main() {
-  const { accounts, numberOfAccounts } =
-    useContext(BankContext);
+  const { accounts, numberOfAccounts, getAccounts } = useContext(BankContext);
 
   return (
     <main>
@@ -19,13 +17,12 @@ function Main() {
 
       <h2>Bank Accounts</h2>
 
+      {/* <button className="add-account-btn" onClick={getAccounts}>
+        Refresh Accounts
+      </button> */}
+
       {accounts.map((account) => {
-        return (
-          <AccountCard
-            key={account.id}
-            account={account}
-          />
-        );
+        return <AccountCard key={account.id} account={account} />;
       })}
     </main>
   );

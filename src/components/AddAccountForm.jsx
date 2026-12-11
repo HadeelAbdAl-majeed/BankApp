@@ -18,22 +18,30 @@ function AddAccountForm() {
     });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    addAccount(formData);
-    setFormData({
+    const success = await addAccount(formData);
+
+    if (success) {
+      setFormData({
         customerName: "",
         accountNumber: "",
         accountType: "",
-    });
+      });
+      alert("Account added successfully!");
+    } else {
+      alert("Failed to add account.");
+    }
   }
-
-  
 
   return (
     <div className="accounts-counter">
       <h1>Add New Account</h1>
-      <form action=""  onSubmit={handleSubmit} className="add-account-form form-group">
+      <form
+        action=""
+        onSubmit={handleSubmit}
+        className="add-account-form form-group"
+      >
         <label htmlFor="customerName" className="counter-label">
           Customer Name
         </label>

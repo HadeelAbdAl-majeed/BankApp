@@ -1,78 +1,58 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { BankContext } from "./BankContext";
-
-// Initial bank accounts
-const initAccount = {
-  accounts: [
-    {
-      id: 1,
-      customerName: "Israa Othman",
-      accountNumber: "123456",
-      accountType: "Savings",
-    },
-    {
-      id: 2,
-      customerName: "Ahmad Zahran",
-      accountNumber: "987654",
-      accountType: "Student accounts",
-    },
-  ],
-  numberOfAccounts: 2,
-};
+import api from "../api/axios";
 
 function BankProvider({ children }) {
+  const [accounts, setAccounts] = useState([]);
 
-  // Initialize state from Local Storage
-  const [account, setAccount] = useState(() => {
+  const numberOfAccounts = accounts.length;
+
+  async function getAccounts() {
     try {
-      const savedAccounts = localStorage.getItem("bankAccounts");
-
-      return savedAccounts ? JSON.parse(savedAccounts) : initAccount;
-    } catch {
-      return initAccount;
+      const response = await api.get("/accounts");
+      setAccounts(response.data);
+    } catch (error) {
+      console.error(error.message);
     }
-  });
+  }
 
-  // Save state whenever accounts change
   useEffect(() => {
-    localStorage.setItem("bankAccounts", JSON.stringify(account));
-  }, [account]);
+    getAccounts();
+  }, []);
 
-  // Add new account
-  function addAccount(newAccount) {
-    const accountToAdd = {
-      ...newAccount,
-      id: crypto.randomUUID(),
-    };
+  // POST - Create a new account
+  async function addAccount(newAccount) {
+    try {
+      const response = await api.post("/accounts", newAccount);
 
-    setAccount((prevAccount) => ({
-      ...prevAccount,
-      accounts: [...prevAccount.accounts, accountToAdd],
-      numberOfAccounts: prevAccount.numberOfAccounts + 1,
-    }));
+      setAccounts((prevAccounts) => [...prevAccounts, response.data]);
+      return true;
+    } catch (error) {
+      console.error(error.message);
+      return false;
+    }
   }
+  // DELETE - Delete account
+  async function deleteAccount(id) {
+    try {
+      await api.delete(`/accounts/${id}`);
 
-  // Delete account
-  function deleteAccount(id) {
-    setAccount((prevAccount) => {
-      const updatedAccounts = prevAccount.accounts.filter(
-        (account) => account.id !== id
+      setAccounts((prevAccounts) =>
+        prevAccounts.filter((account) => account.id !== id),
       );
-
-      return {
-        ...prevAccount,
-        accounts: updatedAccounts,
-        numberOfAccounts: updatedAccounts.length,
-      };
-    });
+      return true;
+    } catch (error) {
+      console.error(error.message);
+      return false;
+    }
   }
 
-  // Share state and functions
   return (
     <BankContext.Provider
       value={{
-        accounts: account.accounts,
-        numberOfAccounts: account.numberOfAccounts,
+        accounts,
+        numberOfAccounts,
+        getAccounts,
         addAccount,
         deleteAccount,
       }}

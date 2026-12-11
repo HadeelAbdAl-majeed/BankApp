@@ -1,0 +1,35 @@
+{
+  "accounts": [
+    {
+      "id": "1",
+      "customerName": "Israa Othman",
+      "accountNumber": "123456",
+      "accountType": "Savings"
+    },
+    {
+      "id": "2",
+      "customerName": "Ahmad Zahran",
+      "accountNumber": "987654",
+      "accountType": "Student accounts"
+    },
+    {
+      "id": "3",
+      "customerName": "Sara Ali",
+      "accountNumber": "456789",
+      "accountType": "Current Account"
+    },
+    {
+      "id": "4",
+      "customerName": "Omar Khaled",
+      "accountNumber": "789123",
+      "accountType": "Business Account"
+    },
+    {
+      "customerName": "Hadeel Abd El-Majeed",
+      "accountNumber": "2378995",
+      "accountType": "Current Account",
+      "id": "SZz0lQgQ2JI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
